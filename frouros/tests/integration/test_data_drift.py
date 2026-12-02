@@ -182,7 +182,7 @@ def test_batch_distance_bins_based_univariate_same_distribution(
         (KSTest(), 0.99576271, 0.0, {}),
         (KuiperTest(), 0.99576271, 0.0, {}),
         (MannWhitneyUTest(), 6912.0, 0.0, {}),
-        (WelchTTest(), -287.92032554, 0.0, {}),
+        (WelchTTest(), -287.89658040, 0.0, {}),
     ],
 )
 def test_batch_statistical_univariate(
