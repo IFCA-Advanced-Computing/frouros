@@ -79,7 +79,7 @@ html_logo = "../../images/logo.png"
 # Theme options
 
 html_theme_options = {
-    "repository_url": "https://github.com/IFCA/frouros",
+    "repository_url": "https://github.com/IFCA-Advanced-Computing/frouros",
     "use_repository_button": True,
     "use_issues_button": True,
     "show_prev_next": False,
@@ -92,6 +92,10 @@ html_theme_options = {
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
+
+# Prefix section labels with the document name to avoid duplicate labels
+# across pages that share section titles (e.g. "Summary").
+autosectionlabel_prefix_document = True
 
 # generate autosummary even if no references
 autosummary_generate = True
