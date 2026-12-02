@@ -136,7 +136,7 @@ class BaseConceptDrift(BaseDetector):
         if value is not None:
             if not isinstance(value, self.config_type):
                 raise TypeError(
-                    f"value must be of type " f"{self.config_type.__class__.__name__}."
+                    f"value must be of type {self.config_type.__class__.__name__}."
                 )
             self._config = value
         else:

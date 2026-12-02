@@ -149,9 +149,7 @@ class BaseDatasetDownload(abc.ABC):
         """
         if not self.file_path:
             raise FileNotFoundError(
-                "Missing file to be loaded. "
-                "Try using download() before "
-                "load () method."
+                "Missing file to be loaded. Try using download() before load () method."
             )
         try:
             dataset = self.read_file(**kwargs)
@@ -177,8 +175,7 @@ class BaseDatasetDownload(abc.ABC):
         :rtype: str
         """
         return (
-            f"{self.__class__.__name__}"
-            f"(url={self.url}, file_path='{self.file_path}')"
+            f"{self.__class__.__name__}(url={self.url}, file_path='{self.file_path}')"
         )
 
 
