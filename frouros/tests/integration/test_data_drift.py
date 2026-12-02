@@ -206,6 +206,10 @@ def test_batch_statistical_univariate(
     :type kwargs: Any
     """
     X_ref, _, X_test = elec2_dataset  # noqa: N806
+    # The fixture data is float16. SciPy >= 1.18 keeps the input dtype in the
+    # statistics it returns, which overflows float16, so use float64 inputs.
+    X_ref = X_ref.astype(np.float64)  # noqa: N806
+    X_test = X_test.astype(np.float64)  # noqa: N806
 
     _ = detector.fit(X=X_ref[:, 0])
     (statistic, p_value), _ = detector.compare(X=X_test[:, 0], **kwargs)
