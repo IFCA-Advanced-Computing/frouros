@@ -29,7 +29,7 @@ Some parts of the documentation need additional packages. They are available as 
 | Extra | Installs | Use it when |
 |-------|----------|-------------|
 | `notebooks` | scikit-learn, PyTorch, torchvision, ipywidgets | You want to run the {doc}`example notebooks <examples>` |
-| `docs` | Sphinx and its plugins | You want to build this documentation locally |
+| `docs` | Sphinx and its plugins, and scikit-learn to run the examples | You want to build this documentation locally |
 | `dev` | Everything above, plus test and lint tools | You want to {doc}`contribute <contribute>` to Frouros |
 
 For example, to run the examples:

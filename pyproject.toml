@@ -51,6 +51,8 @@ docs = [
     "sphinxcontrib-bibtex>=2.6.2,<2.8",
     "myst-parser>=2.0.0,<5.3",
     "myst-nb>=1.0.0,<1.5",
+    # Needed to execute the example notebooks while building the documentation
+    "scikit-learn>=1.5.1,<1.10",
 ]
 notebooks = [
     "scikit-learn>=1.5.1,<1.10",
