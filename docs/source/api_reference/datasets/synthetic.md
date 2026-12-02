@@ -1,5 +1,7 @@
 # Synthetic
 
+The {mod}`frouros.datasets.synthetic` module contains synthetic dataset generators, useful to test detectors on data where the position of the drift is known.
+
 ```{eval-rst}
 .. automodule:: frouros.datasets.synthetic
     :no-members:
