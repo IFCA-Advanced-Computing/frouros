@@ -140,3 +140,6 @@ docs/source/api_reference/*/*/auto_generated/
 
 # Tests
 test-result.xml
+
+# File written by the save and load example notebook
+docs/source/examples/utils/detector.pkl
