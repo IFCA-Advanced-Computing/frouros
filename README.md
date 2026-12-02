@@ -4,6 +4,7 @@
 
 ---
 
+<!-- badges-start -->
 <p align="center">
   <!-- CI -->
   <a href="https://github.com/IFCA-Advanced-Computing/frouros/actions/workflows/ci.yml">
@@ -42,6 +43,7 @@
     <img src="https://img.shields.io/badge/SoftwareX-10.1016%2Fj.softx.2024.101733-blue.svg" alt="SoftwareX">
   </a>
 </p>
+<!-- badges-end -->
 
 Frouros is a Python library for drift detection in machine learning systems that provides a combination of classical and more recent algorithms for both concept and data drift detection.
 
@@ -483,6 +485,8 @@ Check out the [contribution](https://github.com/IFCA/frouros/blob/main/CONTRIBUT
 
 ## 💬 Citation
 
+<!-- citation-start -->
+
 If you want to cite Frouros you can use the [SoftwareX publication](https://doi.org/10.1016/j.softx.2024.101733).
 
 ```bibtex
@@ -500,6 +504,8 @@ keywords = {Machine learning, Drift detection, Concept drift, Data drift, Python
 abstract = {Frouros is an open-source Python library capable of detecting drift in machine learning systems. It provides a combination of classical and more recent algorithms for drift detection, covering both concept and data drift. We have designed it to be compatible with any machine learning framework and easily adaptable to real-world use cases. The library is developed following best development and continuous integration practices to ensure ease of maintenance and extensibility.}
 }
 ```
+
+<!-- citation-end -->
 
 ## 📝 License
 

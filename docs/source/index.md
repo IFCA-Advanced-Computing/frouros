@@ -1,5 +1,10 @@
 # Welcome to Frouros
 
+```{include} ../../README.md
+:start-after: <!-- badges-start -->
+:end-before: <!-- badges-end -->
+```
+
 Frouros is an open-source Python library for **drift detection** in machine learning systems.
 It tells you when the data your model sees in production no longer looks like the data it was
 trained on (*data drift*), or when the relationship the model learned stops holding
@@ -49,6 +54,13 @@ Frouros has a single purpose: **drift detection**. It does not do outlier or ano
 detection, adversarial detection or model retraining. It provides the detection algorithms,
 classical and recent, under one consistent API, and leaves it to you what to do when drift is
 found.
+
+## Citing Frouros
+
+```{include} ../../README.md
+:start-after: <!-- citation-start -->
+:end-before: <!-- citation-end -->
+```
 
 ```{toctree}
 :maxdepth: 1
