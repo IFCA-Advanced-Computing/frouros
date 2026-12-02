@@ -13,10 +13,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Set up Python 3.9
+      - name: Set up Python 3.13
         uses: actions/setup-python@v6
         with:
-          python-version: '3.9'
+          python-version: '3.13'
 
       - name: Install dependencies
         run: |
@@ -27,7 +27,7 @@ jobs:
           pip install -e .
 
       - name: Run tox
-        run: tox -e py39
+        run: tox -e py313
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v6

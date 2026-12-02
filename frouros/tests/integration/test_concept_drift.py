@@ -259,7 +259,7 @@ def test_streaming_detector_normal(
     y_pred = train_prediction_normal  # noqa: N806
     detector, value_func = detector_info
 
-    for y_sample_pred, y_sample in zip(y_pred, y_test):  # noqa: N806
+    for y_sample_pred, y_sample in zip(y_pred, y_test, strict=True):  # noqa: N806
         value_score = value_func(y_true=y_sample, y_pred=y_sample_pred)
         detector.update(value=value_score)
 

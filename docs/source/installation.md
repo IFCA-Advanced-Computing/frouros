@@ -1,6 +1,6 @@
 # Installation
 
-`frouros` supports Python 3.9 to 3.14 on Linux, macOS and Windows.
+`frouros` supports Python 3.11 to 3.14 on Linux, macOS and Windows.
 
 ```{tip}
 We recommend installing `frouros` inside a

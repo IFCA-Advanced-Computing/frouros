@@ -43,7 +43,7 @@ def test_prequential_error(
     """
     y_true = [True, True, False, True, False, True]
     y_pred = [True, False, False, False, True, True]
-    for y_true_sample, y_pred_sample in zip(y_true, y_pred):
+    for y_true_sample, y_pred_sample in zip(y_true, y_pred, strict=True):
         error_value = error_scorer(
             y_true=np.array([y_true_sample]),
             y_pred=np.array([y_pred_sample]),
