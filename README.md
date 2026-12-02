@@ -517,8 +517,6 @@ Frouros is an open-source software licensed under the [BSD-3-Clause license](htt
 
 <!-- acknowledgements-start -->
 
-Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765.
-
-Frouros is also used and supported within the [AI4EOSC](https://ai4eosc.eu), [EOSC-ARENA](https://arena.ai4eosc.eu), [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) and [iMagine](https://imagine-ai.eu) projects, which develop drift detection capabilities for machine learning pipelines in the European Open Science Cloud.
+Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765. Frouros has been developed and extended within the [AI4EOSC](https://ai4eosc.eu) and [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) projects. The [AI4EOSC](https://ai4eosc.eu) project has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement no 101058593. The [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) project has received funding from the European Union's Horizon Europe research and innovation programme under grant agreement no 101292610.
 
 <!-- acknowledgements-end -->
