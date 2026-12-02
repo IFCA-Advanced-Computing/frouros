@@ -120,6 +120,10 @@ myst_all_links_external = True
 
 # MyST-NB configuration
 nb_execution_timeout = 480
+# The MNIST example trains two neural networks, which takes about 16 minutes on
+# Read the Docs machines. Render the outputs stored in the notebook instead of
+# executing it. The other examples are executed on every build.
+nb_execution_excludepatterns = ["data_drift/MMD_advance.ipynb"]
 nb_execution_raise_on_error = True
 nb_merge_streams = True
 
