@@ -513,4 +513,8 @@ Frouros is an open-source software licensed under the [BSD-3-Clause license](htt
 
 ## 🙏 Acknowledgements
 
+<!-- acknowledgements-start -->
+
 Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765.
+
+<!-- acknowledgements-end -->

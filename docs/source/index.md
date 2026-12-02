@@ -62,6 +62,13 @@ found.
 :end-before: <!-- citation-end -->
 ```
 
+## Acknowledgements
+
+```{include} ../../README.md
+:start-after: <!-- acknowledgements-start -->
+:end-before: <!-- acknowledgements-end -->
+```
+
 ```{toctree}
 :maxdepth: 1
 :hidden:
