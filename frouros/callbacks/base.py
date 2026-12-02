@@ -15,7 +15,7 @@ class BaseCallback(abc.ABC):
         :param name: name value
         :type name: Optional[str]
         """
-        self.name: str = name  # type: ignore
+        self.name: str = name
         self.detector = None
         self.logs: dict[str, Any] = {}
 

@@ -52,7 +52,7 @@ class CVMTest(BaseStatisticalTest):
             callbacks=callbacks,
         )
 
-    @BaseStatisticalTest.X_ref.setter  # type: ignore[attr-defined]
+    @BaseStatisticalTest.X_ref.setter  # type: ignore[attr-defined, untyped-decorator]
     def X_ref(self, value: Optional[np.ndarray]) -> None:  # noqa: N802
         """Reference data setter.
 

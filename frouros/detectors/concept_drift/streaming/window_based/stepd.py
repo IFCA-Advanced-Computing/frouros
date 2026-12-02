@@ -261,7 +261,7 @@ class STEPD(BaseWindow):
     def _update(self, value: Union[int, float], **kwargs: Any) -> None:
         self.num_instances += 1
 
-        self.correct_total += np.sum(value)
+        self.correct_total += np.sum(value)  # type: ignore[assignment]
         self.window_accuracy.enqueue(value=value)
 
         if self.num_instances >= self._min_num_instances:

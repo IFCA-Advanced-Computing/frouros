@@ -69,7 +69,7 @@ class ChiSquareTest(BaseStatisticalTest):
         X: np.ndarray,
         **kwargs: Any,
     ) -> StatisticalResult:
-        f_exp, f_obs = ChiSquareTest._calculate_frequencies(  # type: ignore
+        f_exp, f_obs = ChiSquareTest._calculate_frequencies(
             X_ref=X_ref,
             X=X,
         )

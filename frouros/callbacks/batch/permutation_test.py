@@ -211,7 +211,7 @@ class PermutationTestDistanceBased(BaseCallbackBatch):
         random_state: Optional[int],
         verbose: bool,
     ) -> Tuple[np.ndarray, float]:
-        permuted_statistic, max_num_permutations = permutation(
+        permuted_statistics, max_num_permutations = permutation(
             X=X_ref,
             Y=X_test,
             statistic=statistic,
@@ -221,8 +221,8 @@ class PermutationTestDistanceBased(BaseCallbackBatch):
             random_state=random_state,
             verbose=verbose,
         )
-        permuted_statistic = np.array(permuted_statistic)
-        extreme_statistic = permuted_statistic >= observed_statistic  # type: ignore
+        permuted_statistic = np.array(permuted_statistics)
+        extreme_statistic = permuted_statistic >= observed_statistic
 
         if total_num_permutations is None:
             # Set the total number of permutations to the maximum number of

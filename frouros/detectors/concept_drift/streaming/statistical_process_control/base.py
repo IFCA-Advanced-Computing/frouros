@@ -44,7 +44,7 @@ class BaseSPCConfig(BaseConceptDriftStreamingConfig):
         :return: drift level to use in detecting drift
         :rtype: float
         """
-        return self._drift_level  # type: ignore
+        return self._drift_level
 
     @drift_level.setter
     def drift_level(self, value: float) -> None:

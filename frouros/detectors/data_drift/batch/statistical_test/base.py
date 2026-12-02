@@ -35,7 +35,7 @@ class BaseStatisticalTest(BaseDataDriftBatch):
         self._common_checks()  # noqa: N806
         self._specific_checks(X=X)  # noqa: N806
         result = self._get_result(X=X, **kwargs)
-        return result  # type: ignore
+        return result
 
     @staticmethod
     @abc.abstractmethod

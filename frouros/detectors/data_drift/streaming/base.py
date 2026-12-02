@@ -83,7 +83,7 @@ class BaseDataDriftStreaming(BaseDataDrift):
         callbacks_logs = self._get_callbacks_logs()
         return result, callbacks_logs
 
-    def _specific_checks(self, X: np.ndarray) -> None:  # noqa: N803
+    def _specific_checks(self, X: Union[int, float]) -> None:  # noqa: N803
         pass
 
     @abc.abstractmethod

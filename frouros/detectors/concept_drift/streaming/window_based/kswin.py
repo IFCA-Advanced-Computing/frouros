@@ -59,11 +59,11 @@ class KSWINConfig(BaseWindowConfig):
         return self._alpha
 
     @alpha.setter
-    def alpha(self, value: int) -> None:
+    def alpha(self, value: float) -> None:
         """Significance value setter.
 
         :param value: value to be set
-        :type value: int
+        :type value: float
         :raises ValueError: Value error exception
         """
         if value <= 0:

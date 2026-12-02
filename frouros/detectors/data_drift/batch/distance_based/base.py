@@ -99,7 +99,7 @@ class BaseDistanceBased(BaseDataDriftBatch):
         self,
         X: np.ndarray,  # noqa: N803
         **kwargs: Any,
-    ) -> Union[list[float], list[Tuple[float, float]], Tuple[float, float]]:
+    ) -> DistanceResult:
         self._common_checks()  # noqa: N806
         self._specific_checks(X=X)  # noqa: N806
         distance = self._get_result(X=X, **kwargs)
@@ -284,7 +284,7 @@ class BaseDistanceBasedProbability(BaseDistanceBased):
         X_ref: np.ndarray,  # noqa: N803
         X: np.ndarray,
         num_bins: int,  # noqa: N803
-    ) -> Tuple[np.ndarray, np.ndarray]:
+    ) -> Tuple[list[float], list[float]]:
         X_ref_rv_histogram = rv_histogram(  # noqa: N806
             np.histogram(X_ref, bins="auto")
         )

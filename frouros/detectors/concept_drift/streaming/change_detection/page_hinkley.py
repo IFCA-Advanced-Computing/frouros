@@ -75,7 +75,7 @@ class PageHinkley(BaseCUSUM):
     Change detected at step 1094
     """  # noqa: E501  # pylint: disable=line-too-long
 
-    config_type = PageHinkleyConfig  # type: ignore
+    config_type = PageHinkleyConfig
 
     def __init__(  # noqa: D107
         self,
