@@ -32,7 +32,7 @@ def test_circular_mean(
     """
     mean = CircularMean(size=size)
 
-    for value, expected_mean_step in zip(values, expected_mean_steps):
+    for value, expected_mean_step in zip(values, expected_mean_steps, strict=True):
         mean.update(value=value)
         assert np.isclose(mean.get(), expected_mean_step)
 
@@ -57,6 +57,6 @@ def test_mean(
     """
     mean = Mean()
 
-    for value, expected_mean_step in zip(values, expected_mean_steps):
+    for value, expected_mean_step in zip(values, expected_mean_steps, strict=True):
         mean.update(value=value)
         assert np.isclose(mean.get(), expected_mean_step)
