@@ -475,6 +475,8 @@ Frouros is actively being used by the following projects to implement drift
 detection in machine learning pipelines:
 
  * [AI4EOSC](https://ai4eosc.eu).
+ * [EOSC-ARENA](https://arena.ai4eosc.eu/).
+ * [FLUID-AI4EOSC](https://fluid.ai4eosc.eu/).
  * [iMagine](https://imagine-ai.eu).
 
 If you want your project listed here, do not hesitate to send us a pull request.
@@ -516,5 +518,7 @@ Frouros is an open-source software licensed under the [BSD-3-Clause license](htt
 <!-- acknowledgements-start -->
 
 Frouros has received funding from the Agencia Estatal de Investigación, Unidad de Excelencia María de Maeztu, ref. MDM-2017-0765.
+
+Frouros is also used and supported within the [AI4EOSC](https://ai4eosc.eu), [EOSC-ARENA](https://arena.ai4eosc.eu), [FLUID-AI4EOSC](https://fluid.ai4eosc.eu) and [iMagine](https://imagine-ai.eu) projects, which develop drift detection capabilities for machine learning pipelines in the European Open Science Cloud.
 
 <!-- acknowledgements-end -->
