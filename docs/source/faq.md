@@ -1,92 +1,140 @@
 # FAQ
 
-Here we will try to answer some of the most common questions about drift detection and the Frouros library.
+## Getting started
 
-## What is the difference between *concept drift* and *data drift*?
+### What is the difference between *concept drift* and *data drift*?
 
-Concept drift refers to changes in the underlying concept being modeled, such as changes in the relationship between
-the input features and the target variable. It can be caused by changes in the conditional probability $P(y|X)$ with or
-without a change in $P(X)$. Data drift, on the other hand, refers to changes in the distribution of the input features
-$P(X)$, such as changes in the feature distributions over time. It focuses on detecting when the incoming data no longer
-resembles the data the model was trained on, potentially leading to decreased performance or reliability.
+*Data drift* is a change in the model's inputs: the data looks different from the training
+data. *Concept drift* is a change in the relationship between inputs and the correct output:
+the same inputs now call for a different answer. See {doc}`concepts <concepts>` for examples
+and formal definitions.
 
-## What is the difference between *out-of-distribution* detection and *data drift* detection?
+### Which detector should I use?
 
-Out-of-distribution detection focuses on identifying samples that fall outside the training distribution, often used
-to detect anomalies or novel data. It aims to detect instances that differ significantly from the data the model was
-trained on. Data drift detection, on the other hand, is concerned with identifying shifts or changes in the
-distribution of the data over time.
+It depends on whether you have labels, what kind of data you have, and how it arrives. The
+{doc}`detector guide <user_guide/choosing_detector>` walks you through the choice. If you
+just want a default: use `KSTest` on each numerical feature, `ChiSquareTest` on each
+categorical feature, and `DDM` on the stream of errors of a classifier if you get labels.
 
-## How can I detect *concept drift* without having access to the ground truth labels at inference time?
+### How can I detect *concept drift* without access to the ground-truth labels?
 
-In cases where ground truth labels are not available at inference time or the verification latency is high, it may not
-be possible to directly detect concept drift using traditional methods. In such cases, it may be necessary to use
-alternative techniques, such as data drift detection, to monitor changes in the feature distributions and identify
-potential drift. By monitoring the feature distributions, it may be possible to detect when the incoming data no
-longer resembles the data the model was trained on, even in the absence of ground truth labels.
+You cannot detect it directly, because concept drift is defined by a change in the correct
+answers. What you can do is monitor the model's inputs with
+{doc}`data drift detectors <user_guide/choosing_detector>`. A significant change in the inputs
+is a strong hint that performance may be affected, even if it does not prove it. You can also
+monitor the model's output scores or predicted class frequencies with a data drift detector,
+which often reacts when the model becomes less confident.
 
-## Why do I need to use a *drift* detector?
+### Can Frouros be used with TensorFlow, PyTorch or scikit-learn?
 
-One of the main mistakes when deploying a machine learning model for consumption is to assume that the data used for
-inference will come from the same distribution as the data on which the model was trained, i.e., that the data will be
-stationary. It may also be the case that the data used at inference time is still similar to those used for training,
-but the concept of what was learned in the first instance has changed over time, making the model obsolete in terms of
-performance.
+Yes. Frouros is framework-agnostic: detectors take NumPy arrays, so they work with any model.
+The {doc}`MNIST example <examples/data_drift/MMD_advance>` uses a PyTorch model, and the
+{doc}`DDM example <examples/concept_drift/DDM_advance>` uses scikit-learn.
 
-Drift detectors make it possible to monitor model performance or feature distributions to detect significant deviations
-that can cause model performance decay. By using them, it is possible to know when it is necessary to replace the
-current model with a new one trained on more recent data.
+## Using detectors
 
-## Is *model drift* the same as *concept drift*?
+### Why does my distance-based detector not return a p-value?
 
-Model drift is a term used to describe the degradation of a model's performance over time. This can be caused by a
-variety of factors, including concept drift, data drift, or other issues such as model aging. Concept drift, on the
-other hand, refers specifically to changes in the underlying concept being modeled, such as changes in the relationship
-between the input features and the target variable. While concept drift can lead to model drift, model drift can also be
-caused by other factors and may not always be directly related to changes in the underlying concept.
+Distance-based detectors (`MMD`, `EMD`, `PSI`, `JS`, ...) only measure how different two
+samples are. To find out whether that difference is statistically significant, attach the
+`PermutationTestDistanceBased` callback, which adds a `p_value` to the callbacks' logs. See
+{doc}`getting started <getting_started>`.
 
-## What actions should I take if *drift* is detected in my model?
+### What does `compare` return?
 
-If drift is detected in your model, it is important to take action to address the underlying cause of the drift.
-This may involve retraining the model on more recent data, updating the model's features or architecture, or taking
-other steps to ensure that the model remains accurate and reliable. In some cases, it may also be necessary to
-re-evaluate the model's performance and consider whether it is still suitable for its intended use case.
+A tuple `(result, callbacks_logs)`. `result` has `statistic` and `p_value` for statistical
+tests, or `distance` for distance-based detectors. `callbacks_logs` is a dictionary with the
+output of each attached callback, keyed by the callback's name. See
+{doc}`how Frouros works <user_guide/core_api>`.
 
-## Can Frouros be integrated with popular machine learning frameworks such as TensorFlow or PyTorch?
+### My concept drift detector keeps reporting drift. Why?
 
-Yes, Frouros is designed to be compatible with any machine learning frameworks such as TensorFlow or PyTorch. It is
-framework-agnostic and can be used with any machine learning model or pipeline.
+Concept drift detectors stay in the drift state once drift is detected. Call
+`detector.reset()` after you have reacted to the drift, for example after retraining the
+model.
 
-For instance, we provide an [example](./examples/data_drift/MMD_advance.html) that shows how to integrate Frouros with a PyTorch model to detect data
-drift for a computer vision use case. In addition, there is an [example](./examples/concept_drift/DDM_advance.html) that shows how to integrate Frouros with
-scikit-learn to detect concept drift in a streaming manner.
+### I get a `MismatchDimensionError`. What does it mean?
 
-## How frequently should I run *drift* detection checks in my machine learning pipeline?
+The reference and test data have a different number of features, or you passed a 2D array to
+a univariate detector. Univariate detectors such as `KSTest` take a single feature as a 1D
+array: use `X[:, i]` to select feature `i`.
 
-The frequency of drift detection checks will depend on the specific use case and the nature of the data being
-processed. In general, it is a good practice to run drift detection checks regularly, such as after each batch of
-data or at regular intervals, to ensure that any drift is detected and addressed in a timely manner.
+### How many samples do I need?
 
-## What are some common causes of *drift* in machine learning models?
+A few hundred to a few thousand samples per comparison works well in most cases. With very
+few samples only large changes can be detected, and with very many samples even tiny changes
+become statistically significant. See
+{doc}`using detectors in practice <user_guide/practical_guide>`.
 
-Drift in machine learning models can be caused by a variety of factors, including changes in the underlying concept
-being modeled, changes in the distribution of the input features, changes in the relationship between the input
-features and the target variable, and other issues such as model aging or degradation. It is important to monitor
-models for drift and take action to address any detected drift to maintain model accuracy and reliability.
+### I monitor many features. Why do I get so many false alarms?
 
-## How can I contribute to the development of Frouros or report issues?
+Every test has a chance of a false alarm, so running one test per feature multiplies that
+chance. Correct the significance level for the number of tests (for example, divide `alpha`
+by the number of features), or use a single multivariate detector. See
+{doc}`using detectors in practice <user_guide/practical_guide>`.
 
-The [contribute section](./contribute.html#how-to-contribute) provides information on how to contribute to the development of Frouros,
-including guidelines for reporting issues, submitting feature requests, and contributing code or documentation.
+### How do I choose `sigma` for MMD?
 
-## Does Frouros provide visualization tools for *drift* detection results?
+Either standardise your features and keep the default (`sigma=1.0`), or use the median
+distance between reference samples. See
+{doc}`using detectors in practice <user_guide/practical_guide>`.
 
-Frouros does not currently provide built-in visualization tools for drift detection results, but it is planned to
-include them in future releases.
+### How frequently should I run drift detection?
 
-## How can I persist a detector or callback for later use?
+It depends on how quickly your data changes and how much data you receive. A common choice
+is to run batch data drift detection on a schedule (hourly or daily) over the inputs received
+since the last run, making sure each run has enough samples. Concept drift detectors are
+updated each time a true label becomes available.
 
-Frouros provides a [persistence module](./api_reference/utils/persistence.html) that allows you to persist a detector
-or callback for later use. It offers [save](api_reference/utils/persistence.html#frouros.utils.persistence.save) and
-[load](api_reference/utils/persistence.html#frouros.utils.persistence.load) methods to save and load the detector or
-callback to and from disk, respectively.
+### How can I save a detector or callback for later use?
+
+Use {func}`frouros.utils.persistence.save` and {func}`frouros.utils.persistence.load`. See the
+{doc}`save and load example <examples/utils/save_load>`. Persistence uses `pickle`, so only
+load files you trust.
+
+### Does Frouros provide visualisation tools?
+
+Not at the moment. The results and callbacks' logs are plain numbers and NumPy arrays, so they
+are easy to plot with matplotlib or any other library. The `HistoryConceptDrift` callback
+records everything you need to plot a concept drift detector over time. Most
+{doc}`examples <examples>` include plots you can reuse.
+
+## Drift in general
+
+### What is the difference between *out-of-distribution* detection and *data drift* detection?
+
+Out-of-distribution detection decides whether a **single sample** is unlike the training data,
+for example to reject an unusual input. Data drift detection decides whether a **whole set of
+samples** comes from a different distribution than the training data. A few unusual samples
+do not mean the distribution has drifted, and a distribution can drift without any individual
+sample looking unusual.
+
+### Why do I need a drift detector?
+
+A deployed model silently assumes that future data will resemble its training data. When that
+stops being true, the model's performance can degrade without any error being raised. Drift
+detectors monitor the inputs or the model's performance so that you find out when the model
+needs attention, before your users do.
+
+### Is *model drift* the same as *concept drift*?
+
+Not exactly. *Model drift* is an informal term for a model's performance degrading over time.
+Concept drift is one possible cause; data drift and problems in the data pipeline are others.
+
+### What should I do if drift is detected?
+
+First check whether the model's performance is affected, then look for the cause (which
+features changed, and why) before retraining. See
+{doc}`what to do when drift is detected <user_guide/practical_guide>`.
+
+### What are common causes of drift?
+
+Changes in user behaviour or population, seasonality, new products or markets, changes in
+upstream data sources or sensors, and bugs in data pipelines, such as changed units, encodings
+or schemas.
+
+## Contributing
+
+### How can I contribute or report an issue?
+
+See the {doc}`contributing guide <contribute>`.

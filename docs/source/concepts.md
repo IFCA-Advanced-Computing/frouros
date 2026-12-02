@@ -1,10 +1,32 @@
 # Concepts
 
-Some concepts related to the drift detection field must be explained in order use `frouros` in a correct manner and at its fully potential.
+This page explains the ideas behind drift detection. The first section is a plain-language
+overview. The sections after it give formal definitions, for readers who want them. You do
+not need the formal part to use Frouros. If you just want to start, go to
+{doc}`getting started <getting_started>`.
 
-## What is drift detection?
+## Drift in plain words
 
-Can be defined as the process of trying to detect a significant change in the concept previously learned by a model (*concept drift*), or a change related to the feature/covariate distributions (*data drift*) that can end up producing a performance decay in model's performance.
+A machine learning model learns patterns from historical data. It implicitly assumes that the
+future will look like the past. **Drift** is what happens when that assumption stops being
+true. There are two ways it can break:
+
+- **The inputs change (data drift).** The model receives data that looks different from what
+  it was trained on. For example, a fraud model trained on desktop transactions starts
+  receiving mostly mobile transactions, or a camera is replaced and images become darker. The
+  model may still be right, but it is working outside the conditions it was tested in, so
+  its performance is no longer guaranteed.
+- **The relationship changes (concept drift).** The inputs may look the same, but the right
+  answer for them has changed. For example, the same browsing behaviour that used to predict
+  a purchase stops doing so after a competitor launches, or a spam filter faces new spam that
+  looks like normal email. The model is now wrong, even on familiar-looking data.
+
+Detecting data drift only needs the model's inputs. Detecting concept drift needs to know
+whether the model was right, so it needs the true labels. The
+[verification latency](#verification-latency-or-delay) section below explains why that
+matters in practice.
+
+## Formal definition
 
 Traditionally there has been little consensus on the terminology and definitions of the
 different types of drift, as stated in {cite}`moreno2012unifying`. In order to adopt some
@@ -49,7 +71,9 @@ At the time of writing this, Frouros only implements *concept drift* detectors t
 
 On the other hand, there are problems where it is very costly or even impossible to obtain labels in a reasonable amount of time (see [verification latency](#verification-latency-or-delay)). In this case, is not possible to directly check if *concept drift* is occurring, so **detect data drift** becomes the main objective of these type of methods.
 
-At the time of writing this, Frouros implements detectors that are capable to work in {doc}`batch </api_reference/detectors/data_drift/batch>` or {doc}`streaming </api_reference/detectors/data_drift/streaming>` mode. In addition, we can difference between univariate and multivariate data drift detectors, according to the type of feature/covariate distributions used.
+At the time of writing this, Frouros implements detectors that are capable to work in {doc}`batch </api_reference/detectors/data_drift/batch>` or {doc}`streaming </api_reference/detectors/data_drift/streaming>` mode. In addition, data drift detectors can be univariate, looking at one feature at a time, or multivariate, looking at all features together.
+
+The {doc}`detector guide <user_guide/choosing_detector>` lists every detector in each family and explains how to choose between them.
 ```{bibliography}
 :filter: docname in docnames
 ```
