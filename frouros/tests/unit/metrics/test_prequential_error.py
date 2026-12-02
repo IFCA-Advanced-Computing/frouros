@@ -16,7 +16,7 @@ def error_scorer(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     :return error value
     :rtype float
     """
-    return 1 - int(y_true == y_pred)
+    return 1 - int((y_true == y_pred).item())
 
 
 @pytest.mark.parametrize(
