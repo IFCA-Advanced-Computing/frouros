@@ -3,10 +3,14 @@ name: Publish Package
 on:
   release:
     types: [published]
+  # Triggered by the release-please workflow on the new release tag.
+  workflow_dispatch:
 
 jobs:
   build:
     name: Build distribution
+    # Only publish from release tags, never from a branch.
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
 
     steps:
