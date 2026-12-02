@@ -25,6 +25,7 @@ from .streaming import IncrementalKSTest  # noqa: N811
 __all__ = [
     "AndersonDarlingTest",
     "BhattacharyyaDistance",
+    "BWSTest",
     "ChiSquareTest",
     "CVMTest",
     "EMD",
@@ -38,6 +39,7 @@ __all__ = [
     "KuiperTest",
     "PSI",
     "MannWhitneyUTest",
+    "MMD",
     "MMDStreaming",
     "WelchTTest",
 ]
