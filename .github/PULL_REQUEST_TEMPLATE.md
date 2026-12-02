@@ -1,6 +1,10 @@
 <!--
 Thanks for contributing a pull request! Please ensure you have taken a look at
-the contribution guidelines: https://github.com/IFCA/frouros/blob/main/CONTRIBUTING.md
+the contribution guidelines: https://github.com/IFCA-Advanced-Computing/frouros/blob/main/CONTRIBUTING.md
+
+The pull request title must follow the Conventional Commits format, for example
+"feat: add new detector" or "fix: handle empty input". It is used to build the
+changelog and the next version number.
 -->
 
 #### Reference Issues/PRs
