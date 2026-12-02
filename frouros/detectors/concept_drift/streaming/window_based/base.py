@@ -16,7 +16,7 @@ class BaseWindowConfig(BaseConceptDriftStreamingConfig):
 class BaseWindow(BaseConceptDriftStreaming):
     """Abstract class representing a window based."""
 
-    config_type = BaseWindowConfig
+    config_type: type[BaseWindowConfig] = BaseWindowConfig
 
     @abc.abstractmethod
     def _update(self, value: Union[int, float], **kwargs: Any) -> None:

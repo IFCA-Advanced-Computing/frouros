@@ -319,14 +319,14 @@ def test_batch_distance_based_chunk_size_valid(
 )
 def test_batch_distance_based_chunk_size_invalid(
     chunk_size: Union[int, float, str],
-    expected_exception: Union[TypeError, ValueError],
+    expected_exception: type[Exception],
 ) -> None:
     """Test batch distance based chunk size invalid method.
 
     :param chunk_size: chunk size
     :type chunk_size: Union[int, float, str]
     :param expected_exception: expected exception
-    :type expected_exception: Union[TypeError, ValueError]
+    :type expected_exception: type[Exception]
     """
     with pytest.raises(expected_exception):
         _ = MMD(chunk_size=chunk_size)  # type: ignore

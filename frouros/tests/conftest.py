@@ -99,13 +99,13 @@ def classification_dataset() -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.nda
         for block in [1, 4, 3, 2]
     ]
 
-    X, y = [], []  # noqa: N806
+    X_samples, y_samples = [], []  # noqa: N806
     for concept in concepts:
         for X_sample, y_sample in concept:  # noqa: N806
-            X.append(X_sample)
-            y.append(y_sample)
-    X = np.array(X)  # noqa: N806
-    y = np.array(y)
+            X_samples.append(X_sample)
+            y_samples.append(y_sample)
+    X = np.array(X_samples)  # noqa: N806
+    y = np.array(y_samples)
 
     split_idx = concept_samples
 
@@ -376,7 +376,7 @@ class DummyClassificationModel:
         :rtype: numpy.ndarray
         """
         prediction = np.random.randint(low=0, high=self.num_classes, size=X.shape[0])
-        return prediction
+        return np.asarray(prediction)
 
 
 @pytest.fixture(scope="module")
@@ -422,13 +422,13 @@ def concept_drift_dataset_simple() -> Tuple[
         for concept_type in concept_types
     ]
 
-    X, y = [], []  # noqa: N806
+    X_samples, y_samples = [], []  # noqa: N806
     for concept in concepts:
         for X_sample, y_sample in concept:  # noqa: N806
-            X.append(X_sample)
-            y.append(y_sample)
-    X = np.array(X)  # noqa: N806
-    y = np.array(y)
+            X_samples.append(X_sample)
+            y_samples.append(y_sample)
+    X = np.array(X_samples)  # noqa: N806
+    y = np.array(y_samples)
 
     num_ref_concept_types = 1
     idx_ref = num_ref_concept_types * concept_samples

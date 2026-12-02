@@ -72,7 +72,7 @@ class CUSUM(BaseCUSUM):
     Change detected at step 1086
     """  # noqa: E501  # pylint: disable=line-too-long
 
-    config_type = CUSUMConfig  # type: ignore
+    config_type = CUSUMConfig
 
     def __init__(  # noqa: D107
         self,

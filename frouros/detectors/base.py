@@ -20,7 +20,7 @@ class BaseDetector(abc.ABC):
         :param callbacks: callbacks
         :type callbacks: Optional[Union[BaseCallback, list[BaseCallback]]]
         """
-        self.callbacks = callbacks  # type: ignore
+        self.callbacks = callbacks
 
     @property
     def callbacks(self) -> Optional[list[BaseCallback]]:

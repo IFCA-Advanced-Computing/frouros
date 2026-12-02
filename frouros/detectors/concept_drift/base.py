@@ -60,7 +60,7 @@ class BaseConceptDriftConfig(abc.ABC):  # noqa: B024
 class BaseConceptDrift(BaseDetector):
     """Abstract class representing a concept drift streaming."""
 
-    config_type = BaseConceptDriftConfig
+    config_type: type[BaseConceptDriftConfig] = BaseConceptDriftConfig
 
     def __init__(
         self,
@@ -82,7 +82,7 @@ class BaseConceptDrift(BaseDetector):
             expected_cls=BaseCallbackStreaming,  # type: ignore
         )
         super().__init__(callbacks=callbacks)  # type: ignore
-        self.config = config  # type: ignore
+        self.config = config
         self.additional_vars = None
 
         self.num_instances = 0

@@ -1,7 +1,7 @@
 """Base data drift batch module."""
 
 import abc
-from typing import Any, Optional, Tuple, Union
+from typing import Any, Optional, Tuple, Union, cast
 
 import numpy as np
 
@@ -57,13 +57,14 @@ class BaseDataDriftBatch(BaseDataDrift):
         self,
         X: np.ndarray,  # noqa: N803
         **kwargs: Any,
-    ) -> Tuple[np.ndarray, dict[str, Any]]:
+    ) -> Tuple[Any, dict[str, Any]]:
         """Compare values.
 
         :param X: test data
         :type X: numpy.ndarray
-        :return: compare result and callbacks logs
-        :rtype: Tuple[numpy.ndarray, dict[str, Any]]
+        :return: compare result (a ``StatisticalResult`` for statistical tests or a
+            ``DistanceResult`` for distance based detectors) and callbacks logs
+        :rtype: Tuple[Any, dict[str, Any]]
         """
         for callback in self.callbacks:  # type: ignore
             callback.on_compare_start(  # type: ignore
@@ -109,16 +110,16 @@ class BaseDataDriftBatch(BaseDataDrift):
         self,
         X: np.ndarray,  # noqa: N803
         **kwargs: Any,
-    ) -> np.ndarray:
+    ) -> Any:
         pass
 
     def _get_result(
         self,
         X: np.ndarray,  # noqa: N803
         **kwargs: Any,
-    ) -> Union[list[float], list[Tuple[float, float]], Tuple[float, float]]:
+    ) -> Any:
         result = self._apply_method(  # pylint: disable=not-callable
-            X_ref=self.X_ref,
+            X_ref=cast(np.ndarray, self.X_ref),
             X=X,
             **kwargs,
         )

@@ -11,7 +11,7 @@ from typing import (
 import numpy as np
 import pytest
 
-from frouros.detectors.data_drift import MMD  # type: ignore
+from frouros.detectors.data_drift import MMD
 from frouros.utils.kernels import rbf_kernel
 
 RANDOM_SEED = 31

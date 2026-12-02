@@ -18,7 +18,7 @@ class BaseChangeDetectionConfig(BaseConceptDriftStreamingConfig):
 class BaseChangeDetection(BaseConceptDriftStreaming):
     """ChangeDetection based algorithm class."""
 
-    config_type = BaseChangeDetectionConfig
+    config_type: type[BaseChangeDetectionConfig] = BaseChangeDetectionConfig
 
     @abc.abstractmethod
     def _update(self, value: Union[int, float], **kwargs: Any) -> None:
@@ -145,7 +145,7 @@ class BaseCUSUM(BaseChangeDetection):
     :type callbacks: Optional[Union[BaseCallbackStreaming, list[BaseCallbackStreaming]]]
     """  # noqa: E501
 
-    config_type = BaseCUSUMConfig
+    config_type: type[BaseCUSUMConfig] = BaseCUSUMConfig
 
     def __init__(  # noqa: D107
         self,

@@ -72,7 +72,7 @@ class GeometricMovingAverage(BaseCUSUM):
     Change detected at step 1071
     """  # noqa: E501  # pylint: disable=line-too-long
 
-    config_type = GeometricMovingAverageConfig  # type: ignore
+    config_type = GeometricMovingAverageConfig
 
     def __init__(  # noqa: D107
         self,

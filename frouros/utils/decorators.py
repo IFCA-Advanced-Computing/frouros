@@ -2,21 +2,23 @@
 
 import functools
 import os
-from typing import Any
+from typing import Any, Callable
 
 import pytest
 
 
-def set_os_filename(base_filename: str) -> Any:
+def set_os_filename(
+    base_filename: str,
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Set OS filename.
 
     :param base_filename: Base filename
     :type base_filename: str
     :return: Decorator
-    :rtype: Any
+    :rtype: Callable[[Callable[..., Any]], Callable[..., Any]]
     """
 
-    def decorator(func: Any) -> Any:
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
         if os.name == "nt":  # Windows
             temp_dir = os.environ.get("TEMP") or os.environ.get("TMP")
             filename = f"{temp_dir}\\{base_filename}"

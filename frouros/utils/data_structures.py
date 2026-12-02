@@ -298,7 +298,7 @@ class AccuracyQueue(CircularQueue):
         :type value: Union[np.ndarray, float]
         """
         super().enqueue(value=value)
-        self.num_true += np.count_nonzero(value)
+        self.num_true += int(np.count_nonzero(value))
 
 
 # FIXME: There seem to be a bug on the treap DS. Uncomment all  # pylint: disable=fixme

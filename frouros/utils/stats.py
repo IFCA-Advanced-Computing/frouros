@@ -250,6 +250,7 @@ def permutation(  # pylint: disable=too-many-arguments,too-many-locals
     data = np.concatenate([X, Y])
 
     max_num_permutations = math.factorial(data.shape[0])
+    permutations: Union[np.ndarray, list[np.ndarray]]
     if num_permutations >= max_num_permutations:
         logger.warning(
             "Number of permutations (%s) is greater or equal "

@@ -4,7 +4,7 @@
 #  the commented code lines when that is solved.
 
 # from copy import deepcopy
-from typing import Any, Optional, Union
+from typing import Any, Optional, Union, cast
 
 import numpy as np
 from scipy.stats._stats_py import (
@@ -119,7 +119,7 @@ class IncrementalKSTest(BaseStatisticalTest):
             return None
 
         test = self._statistical_test(
-            X_ref=self.X_ref,
+            X_ref=cast(np.ndarray, self.X_ref),
             X=np.array(self.X_queue),
             gcd=self.gcd,
             window_size=self.window_size,
