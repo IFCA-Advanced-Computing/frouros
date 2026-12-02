@@ -1,5 +1,7 @@
 # Batch
 
+The {mod}`frouros.callbacks.batch` module contains callbacks for batch data drift detectors.
+
 ```{eval-rst}
 .. automodule:: frouros.callbacks.batch
     :no-members:

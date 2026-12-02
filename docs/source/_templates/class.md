@@ -6,4 +6,5 @@
 
 ```{eval-rst}
 .. autoclass:: {{ objname }}
+    :members:
 ```

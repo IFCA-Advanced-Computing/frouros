@@ -1,7 +1,6 @@
 # Streaming
 
-The {mod}`frouros.callbacks.streaming` module contains streaming callbacks.
-
+The {mod}`frouros.callbacks.streaming` module contains callbacks for streaming detectors.
 
 ```{eval-rst}
 .. automodule:: frouros.callbacks.streaming
