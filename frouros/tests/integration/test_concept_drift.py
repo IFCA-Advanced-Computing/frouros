@@ -28,6 +28,8 @@ from frouros.detectors.concept_drift import (
     HDDMAConfig,
     HDDMWConfig,
     KSWINConfig,
+    OptimisticADWIN,
+    OptimisticADWINConfig,
     PageHinkley,
     PageHinkleyConfig,
     RDDMConfig,
@@ -123,6 +125,17 @@ detectors = [
     (
         ADWIN(
             config=ADWINConfig(
+                clock=32,
+                delta=0.15,
+                m=5,
+                min_num_instances=MIN_NUM_INSTANCES,
+            ),
+        ),
+        error_scorer,
+    ),
+    (
+        OptimisticADWIN(
+            config=OptimisticADWINConfig(
                 clock=32,
                 delta=0.15,
                 m=5,

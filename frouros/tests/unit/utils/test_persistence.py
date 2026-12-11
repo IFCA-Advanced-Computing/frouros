@@ -7,7 +7,7 @@ import pytest
 from frouros.callbacks import HistoryConceptDrift, PermutationTestDistanceBased
 from frouros.callbacks.base import BaseCallback
 from frouros.detectors.base import BaseDetector
-from frouros.detectors.concept_drift import DDM, DDMConfig
+from frouros.detectors.concept_drift import DDM, DDMConfig, OptimisticADWIN
 from frouros.detectors.data_drift import MMD
 from frouros.utils import load, save
 from frouros.utils.decorators import set_os_filename
@@ -19,6 +19,7 @@ from frouros.utils.decorators import set_os_filename
         DDM(
             config=DDMConfig(),
         ),
+        OptimisticADWIN(),
         MMD(),
     ],
 )
