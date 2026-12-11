@@ -32,6 +32,8 @@ from .window_based import (
     STEPD,
     ADWINConfig,
     KSWINConfig,
+    OptimisticADWIN,
+    OptimisticADWINConfig,
     STEPDConfig,
 )
 
@@ -56,6 +58,8 @@ __all__ = [
     "HDDMWConfig",
     "KSWIN",
     "KSWINConfig",
+    "OptimisticADWIN",
+    "OptimisticADWINConfig",
     "PageHinkley",
     "PageHinkleyConfig",
     "RDDM",

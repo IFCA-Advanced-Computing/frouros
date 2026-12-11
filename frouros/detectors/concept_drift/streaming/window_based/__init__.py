@@ -2,6 +2,7 @@
 
 from .adwin import ADWIN, ADWINConfig
 from .kswin import KSWIN, KSWINConfig
+from .optimistic_adwin import OptimisticADWIN, OptimisticADWINConfig
 from .stepd import STEPD, STEPDConfig
 
 __all__ = [
@@ -9,6 +10,8 @@ __all__ = [
     "ADWINConfig",
     "KSWIN",
     "KSWINConfig",
+    "OptimisticADWIN",
+    "OptimisticADWINConfig",
     "STEPD",
     "STEPDConfig",
 ]

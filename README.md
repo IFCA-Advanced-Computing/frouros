@@ -117,6 +117,7 @@ detector = DDM(config=config)
 # Metric to compute accuracy
 metric = PrequentialError(alpha=1.0)  # alpha=1.0 is equivalent to normal accuracy
 
+
 def stream_test(X_test, y_test, y, metric, detector):
     """Simulate data stream over X_test and y_test. y is the true label."""
     drift_flag = False
@@ -128,10 +129,13 @@ def stream_test(X_test, y_test, y, metric, detector):
         status = detector.status
         if status["drift"] and not drift_flag:
             drift_flag = True
-            print(f"Concept drift detected at step {i}. Accuracy: {1 - metric_error:.4f}")
+            print(
+                f"Concept drift detected at step {i}. Accuracy: {1 - metric_error:.4f}"
+            )
     if not drift_flag:
         print("No concept drift detected")
     print(f"Final accuracy: {1 - metric_error:.4f}\n")
+
 
 # Simulate data stream (assuming test label available after each prediction)
 # No concept drift is expected to occur
@@ -258,8 +262,8 @@ The currently implemented detectors are listed in the following table.
   </thead>
   <tbody>
   <tr>
-    <td rowspan="13" style="text-align: center; border: 1px solid grey; padding: 8px;">Concept drift</td>
-    <td rowspan="13" style="text-align: center; border: 1px solid grey; padding: 8px;">Streaming</td>
+    <td rowspan="14" style="text-align: center; border: 1px solid grey; padding: 8px;">Concept drift</td>
+    <td rowspan="14" style="text-align: center; border: 1px solid grey; padding: 8px;">Streaming</td>
     <td rowspan="4" style="text-align: center; border: 1px solid grey; padding: 8px;">Change detection</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">U</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">N</td>
@@ -322,7 +326,7 @@ The currently implemented detectors are listed in the following table.
     <td style="text-align: center; border: 1px solid grey; padding: 8px;"><a href="https://doi.org/10.1016/j.eswa.2017.08.023">Barros et al. (2017)</a></td>
   </tr>
   <tr>
-    <td rowspan="3" style="text-align: center; border: 1px solid grey; padding: 8px;">Window based</td>
+    <td rowspan="4" style="text-align: center; border: 1px solid grey; padding: 8px;">Window based</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">U</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">N</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">ADWIN</td>
@@ -333,6 +337,12 @@ The currently implemented detectors are listed in the following table.
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">N</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">KSWIN</td>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;"><a href="https://doi.org/10.1016/j.neucom.2019.11.111">Raab et al. (2020)</a></td>
+  </tr>
+  <tr>
+    <td style="text-align: center; border: 1px solid grey; padding: 8px;">U</td>
+    <td style="text-align: center; border: 1px solid grey; padding: 8px;">N</td>
+    <td style="text-align: center; border: 1px solid grey; padding: 8px;">Optimistic ADWIN</td>
+    <td style="text-align: center; border: 1px solid grey; padding: 8px;"><a href="https://doi.org/10.5441/002/edbt.2018.51">Grulich et al. (2018)</a></td>
   </tr>
   <tr>
     <td style="text-align: center; border: 1px solid grey; padding: 8px;">U</td>

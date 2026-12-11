@@ -124,6 +124,7 @@ model, a loss value or a confidence score. They also work with binary errors.
 | Detector | Notes |
 |----------|-------|
 | {class}`ADWIN <frouros.detectors.concept_drift.streaming.window_based.ADWIN>` | Adaptive windowing. Automatically adjusts the window size. Values must be non-negative. A popular, robust choice. |
+| {class}`OptimisticADWIN <frouros.detectors.concept_drift.streaming.window_based.OptimisticADWIN>` | Parallel optimistic variant of ADWIN that decouples histogram updates from asynchronous cut detection with rollback and redo logging. Values must be non-negative. |
 | {class}`KSWIN <frouros.detectors.concept_drift.streaming.window_based.KSWIN>` | Runs a Kolmogorov-Smirnov test between a recent window and an older one. |
 | {class}`PageHinkley <frouros.detectors.concept_drift.streaming.change_detection.PageHinkley>` | Detects a change in the mean of the stream. |
 | {class}`CUSUM <frouros.detectors.concept_drift.streaming.change_detection.CUSUM>` | Cumulative sum control chart. Detects a change in the mean of the stream. |

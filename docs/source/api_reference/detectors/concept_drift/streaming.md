@@ -17,7 +17,7 @@ for error in errors:
 - **Statistical process control** detectors expect binary errors (`1` = wrong prediction,
   `0` = correct) and also provide a `warning` signal.
 - **Window based** detectors compare recent and older windows of values. `STEPD` expects
-  binary values, while `ADWIN` and `KSWIN` accept real values.
+  binary values, while `ADWIN`, `OptimisticADWIN` and `KSWIN` accept real values.
 
 Every class listed here can also be imported directly from
 {mod}`frouros.detectors.concept_drift`.
@@ -98,6 +98,8 @@ Every class listed here can also be imported directly from
     ADWINConfig
     KSWIN
     KSWINConfig
+    OptimisticADWIN
+    OptimisticADWINConfig
     STEPD
     STEPDConfig
 ```

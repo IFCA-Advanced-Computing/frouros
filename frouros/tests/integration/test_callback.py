@@ -24,6 +24,7 @@ from frouros.detectors.concept_drift import (
     RDDM,
     STEPD,
     GeometricMovingAverage,
+    OptimisticADWIN,
     PageHinkley,
 )
 from frouros.detectors.concept_drift.base import BaseConceptDrift
@@ -211,6 +212,7 @@ def test_batch_reset_on_statistical_test_data_drift(
         HDDMA,
         HDDMW,
         KSWIN,
+        OptimisticADWIN,
         PageHinkley,
         RDDM,
         STEPD,
