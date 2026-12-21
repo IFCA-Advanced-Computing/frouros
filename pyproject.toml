@@ -56,7 +56,7 @@ docs = [
 ]
 notebooks = [
     "scikit-learn>=1.5.1,<1.10",
-    "torch>=2.1.2,<2.16",
+    "torch>=2.1.2,<2.17",
     "torchvision>=0.16.2,<0.30",
     "ipywidgets>=8.1.1,<8.2",
 ]
