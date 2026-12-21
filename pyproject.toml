@@ -70,7 +70,7 @@ dev-ruff = [
     "ruff>=0.8.1,<0.18",
 ]
 dev-mypy = [
-    "mypy>=1.13.0,<2.5",
+    "mypy>=1.13.0,<2.6",
     "types-requests>=2.32.0,<2.34",
     "types-toml>=0.10.0,<0.11",
     "types-tqdm>=4.66,<4.71",
